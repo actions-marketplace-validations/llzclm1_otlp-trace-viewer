@@ -15,6 +15,7 @@ import {
 import { parseTraceInput, ParsedTraceResult, NormalizedSpan } from './lib/otlpParser';
 import { SAMPLE_OTLP_JSON } from './lib/sampleTrace';
 import { OTLP_SEO_PAGES, getCurrentOtlpSeoPage } from './lib/seoPages';
+import { trackEvent } from './lib/analytics';
 
 const SERVICE_COLORS = [
   'bg-sky-500',
@@ -39,6 +40,7 @@ export default function App() {
 
   // Support #json=<urlencoded_trace> from the Chrome right-click extension (hash stays 100% browser-local)
   useEffect(() => {
+    trackEvent('pageview');
     const hash = window.location.hash;
     if (hash.startsWith('#json=')) {
       try {
@@ -93,6 +95,7 @@ export default function App() {
   }, [trace, query, onlyErrors]);
 
   const loadParsed = (parsed: ParsedTraceResult) => {
+    trackEvent('parse_trace');
     setParsedResult(parsed);
     setActiveTraceIdx(0);
     const firstTrace = parsed.traces[0];
@@ -165,6 +168,7 @@ export default function App() {
 
     lines.push('', '_Visualized locally via [OTLP Trace Viewer](https://otlpview.pages.dev/)_');
     await navigator.clipboard.writeText(lines.join('\n'));
+    trackEvent('copy_markdown');
     setCopiedMd(true);
     setTimeout(() => setCopiedMd(false), 2200);
   };
