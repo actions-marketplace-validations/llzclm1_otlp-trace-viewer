@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import {
   Activity,
   Upload,
@@ -36,6 +36,37 @@ export default function App() {
   const [pasteMode, setPasteMode] = useState(false);
   const [pasteText, setPasteText] = useState('');
   const [copiedMd, setCopiedMd] = useState(false);
+
+  // Support #json=<urlencoded_trace> from the Chrome right-click extension (hash stays 100% browser-local)
+  useEffect(() => {
+    const hash = window.location.hash;
+    if (hash.startsWith('#json=')) {
+      try {
+        const raw = decodeURIComponent(hash.slice(6));
+        if (raw.trim()) {
+          parseTraceInput(raw)
+            .then((parsed) => {
+              setParsedResult(parsed);
+              setActiveTraceIdx(0);
+              const first = parsed.traces[0];
+              setSelectedSpan(
+                first?.spans.find((s) => s.events.length > 0) ||
+                  first?.spans.find((s) => s.status === 'ERROR') ||
+                  first?.spans[0] ||
+                  null
+              );
+            })
+            .catch((e) => {
+              setPasteMode(true);
+              setPasteText(raw);
+              setError(e instanceof Error ? e.message : 'Could not parse selected JSON snippet.');
+            });
+        }
+      } catch {
+        // ignore malformed URI component
+      }
+    }
+  }, []);
 
   const trace = parsedResult?.traces[activeTraceIdx] || null;
 

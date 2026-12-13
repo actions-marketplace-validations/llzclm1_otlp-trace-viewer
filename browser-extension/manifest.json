@@ -1,0 +1,23 @@
+{
+  "manifest_version": 3,
+  "name": "OTLP Trace Viewer — OpenTelemetry Visualizer",
+  "version": "1.0.0",
+  "description": "Visualize OpenTelemetry OTLP JSON, Collector NDJSON, binary Protobuf (.pb), and Jaeger traces locally in a span waterfall.",
+  "permissions": ["contextMenus"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "Open OTLP Trace Viewer",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}
