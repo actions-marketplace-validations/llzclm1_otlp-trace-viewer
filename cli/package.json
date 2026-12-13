@@ -1,0 +1,29 @@
+{
+  "name": "otlpview",
+  "version": "1.0.0",
+  "description": "Open local OpenTelemetry (.pb, .json, .ndjson, .gz) or Jaeger trace files directly in an offline browser waterfall UI.",
+  "type": "module",
+  "bin": {
+    "otlpview": "./bin/otlpview.mjs"
+  },
+  "keywords": [
+    "opentelemetry",
+    "otlp",
+    "protobuf",
+    "jaeger",
+    "trace-viewer",
+    "fileexporter",
+    "ndjson",
+    "observability"
+  ],
+  "homepage": "https://otlpview.pages.dev/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/llzclm1/otlp-trace-viewer.git",
+    "directory": "cli"
+  },
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  }
+}
