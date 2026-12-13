@@ -1,0 +1,11 @@
+# OTLP Trace Viewer
+
+> Free, 100% client-side OpenTelemetry (OTLP) trace visualizer. Inspect binary OTLP Protobuf (.pb), OTLP JSON, OpenTelemetry Collector NDJSON, Gzip (.gz), and Jaeger JSON trace exports directly in your browser without spinning up Jaeger or Grafana.
+
+## Tools & Format Guides
+- [OTLP Trace Viewer](https://otlpview.pages.dev/): Inspect OpenTelemetry OTLP Protobuf (.pb), OTLP JSON, Collector NDJSON, Gzip, and Jaeger traces instantly in your browser. 100% client-side waterfall timeline.
+- [OTLP Protobuf (.pb) Decoder](https://otlpview.pages.dev/otlp-protobuf-decoder/): Decode binary OpenTelemetry OTLP Protobuf (.pb / .bin) trace payloads online in your browser. Visualize span waterfalls, attributes, and errors locally without protoc.
+- [Collector FileExporter (NDJSON) Viewer](https://otlpview.pages.dev/opentelemetry-fileexporter-viewer/): Visualize OpenTelemetry Collector fileexporter NDJSON (.json / .jsonl / .ndjson) trace files in your browser. Switch across multiple traceIds and inspect error stacktraces locally.
+- [Jaeger JSON Viewer](https://otlpview.pages.dev/jaeger-json-viewer-online/): Open exported Jaeger UI JSON trace files right in your browser. Inspect service spans, tags, and latency waterfalls offline without running a local Jaeger container.
+- [Gzip (.gz) Trace Viewer](https://otlpview.pages.dev/gzip-otlp-trace-viewer/): Decompress and visualize Gzip-compressed OpenTelemetry trace archives (.json.gz, .ndjson.gz, .pb.gz) directly in your browser using zero-upload Web Streams.
+- [Lightweight Jaeger UI Alternative](https://otlpview.pages.dev/lightweight-jaeger-alternative/): Need a zero-install Jaeger UI alternative to inspect local OpenTelemetry trace files? Compare Docker Jaeger vs. 100% browser-based OTLP Trace Viewer.

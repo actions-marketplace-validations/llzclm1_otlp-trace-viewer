@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>OTLP Trace Viewer — Free Offline OpenTelemetry Protobuf & JSON Visualizer</title>
+    <link rel="canonical" href="https://otlpview.pages.dev/" />
+    <meta name="google-site-verification" content="99-jpiRYioHWG4ZrNOpSgSvFlIip1ebRbKUXbTg0aVE" />
+    <meta property="og:url" content="https://otlpview.pages.dev/" />
+    <meta
+      name="description"
+      content="Inspect OpenTelemetry OTLP Protobuf (.pb), OTLP JSON, Gzip, and Jaeger traces instantly in your browser. 100% client-side, zero upload, interactive waterfall timeline."
+    />
+    <meta property="og:title" content="OTLP Trace Viewer — Offline OpenTelemetry Visualizer" />
+    <meta
+      property="og:description"
+      content="Drag and drop OTLP .pb, .json, or .gz trace files to view span waterfalls locally without spinning up Jaeger or Grafana."
+    />
+    <meta property="og:type" content="website" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "OTLP Trace Viewer",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Web Browser",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+      }
+    </script>
+  </head>
+  <body class="bg-slate-950 text-slate-100 antialiased">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

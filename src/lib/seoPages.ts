@@ -1,0 +1,194 @@
+export interface SeoPageConfig {
+  slug: string; // '' for home, or 'otlp-protobuf-decoder'
+  navLabel: string;
+  title: string;
+  metaDescription: string;
+  h1: string;
+  subtitle: string;
+  guideHeading: string;
+  sections: Array<{ heading: string; body: string }>;
+  faqs: Array<{ q: string; a: string }>;
+}
+
+export const OTLP_SEO_PAGES: SeoPageConfig[] = [
+  {
+    slug: '',
+    navLabel: 'OTLP Trace Viewer',
+    title: 'OTLP Trace Viewer — Free Offline OpenTelemetry Protobuf & JSON Visualizer',
+    metaDescription:
+      'Inspect OpenTelemetry OTLP Protobuf (.pb), OTLP JSON, Collector NDJSON, Gzip, and Jaeger traces instantly in your browser. 100% client-side waterfall timeline.',
+    h1: 'Offline OpenTelemetry (OTLP) Trace Visualizer',
+    subtitle:
+      'Drop .pb (Protobuf), .json, .ndjson, .gz, or Jaeger exports to inspect multi-trace waterfalls and exception stacktraces locally — zero server upload.',
+    guideHeading: 'About OTLP Trace Viewer (OpenTelemetry Offline Inspector)',
+    sections: [
+      {
+        heading: 'Supported Formats (.pb, JSON, NDJSON, Gzip, Jaeger)',
+        body: 'Directly decode native binary OTLP Protobuf (ExportTraceServiceRequest / TracesData), standard OTLP JSON, OpenTelemetry Collector fileexporter NDJSON, Gzip-compressed captures, and Jaeger JSON files without running protoc or local Docker backends.',
+      },
+      {
+        heading: '100% Private & Offline-Capable',
+        body: 'All parsing happens inside your browser tab using Web APIs. Production trace IDs, SQL statements, and customer metadata are never transmitted to any external server.',
+      },
+    ],
+    faqs: [
+      {
+        q: 'Can I view binary OTLP Protobuf (.pb) files without .proto schemas?',
+        a: 'Yes. OTLP Trace Viewer embeds a native wire-format decoder for OpenTelemetry ExportTraceServiceRequest and TracesData, decoding spans, resource attributes, status codes, and exception events straight in your browser.',
+      },
+      {
+        q: 'Does this upload my production OpenTelemetry traces to a server?',
+        a: 'No. Every byte is parsed locally in browser memory using FileReader and DecompressionStream. You can disconnect from Wi-Fi after loading the page and inspect traces completely offline.',
+      },
+    ],
+  },
+  {
+    slug: 'otlp-protobuf-decoder',
+    navLabel: 'OTLP Protobuf (.pb) Decoder',
+    title: 'OTLP Protobuf (.pb) Decoder Online — View Binary OpenTelemetry Traces Without protoc',
+    metaDescription:
+      'Decode binary OpenTelemetry OTLP Protobuf (.pb / .bin) trace payloads online in your browser. Visualize span waterfalls, attributes, and errors locally without protoc.',
+    h1: 'Online OTLP Protobuf (.pb) Binary Trace Decoder',
+    subtitle:
+      'Drop raw binary OpenTelemetry ExportTraceServiceRequest (.pb / .bin) payloads captured from HTTP/gRPC exporters and inspect the full span waterfall without installing protoc.',
+    guideHeading: 'How to Decode Binary OTLP Protobuf (.pb) Payloads',
+    sections: [
+      {
+        heading: 'Why Raw OTLP Protobuf Files Are Hard to Debug',
+        body: 'By default, OpenTelemetry SDKs and OTLP/HTTP or OTLP/gRPC exporters serialize traces using binary Protocol Buffers (application/x-protobuf). Traditional CLI inspection requires cloning opentelemetry-proto definitions and running protoc --decode, which still only dumps flat text rather than a parent-child span timeline.',
+      },
+      {
+        heading: 'Instant Client-Side Wire Decoding + Waterfall',
+        body: 'This decoder parses OTLP protobuf wire tags directly in TypeScript—extracting 16-byte trace_id, 8-byte span_id, nanosecond fixed64 timestamps, KeyValue attributes, and Span Events—and renders an interactive latency waterfall in milliseconds.',
+      },
+    ],
+    faqs: [
+      {
+        q: 'What protobuf message type does OTLP Trace Viewer expect?',
+        a: 'It accepts both opentelemetry.proto.collector.trace.v1.ExportTraceServiceRequest and opentelemetry.proto.trace.v1.TracesData (they share identical wire field 1 ResourceSpans layout), optionally wrapped in Gzip.',
+      },
+      {
+        q: 'How do I capture an OTLP .pb payload to inspect here?',
+        a: 'Save the raw HTTP POST body sent to /v1/traces (Content-Type: application/x-protobuf) from curl, mitmproxy, Envoy tap, or a dead-letter S3 bucket, and drop the .pb or .bin file above.',
+      },
+    ],
+  },
+  {
+    slug: 'opentelemetry-fileexporter-viewer',
+    navLabel: 'Collector FileExporter (NDJSON) Viewer',
+    title: 'OpenTelemetry File Exporter Viewer — Inspect Collector NDJSON & JSONL Traces Online',
+    metaDescription:
+      'Visualize OpenTelemetry Collector fileexporter NDJSON (.json / .jsonl / .ndjson) trace files in your browser. Switch across multiple traceIds and inspect error stacktraces locally.',
+    h1: 'OpenTelemetry Collector FileExporter (NDJSON) Viewer',
+    subtitle:
+      'Drag and drop newline-delimited JSON (.ndjson / .jsonl) trace dumps generated by the OpenTelemetry Collector fileexporter to browse every traceId in a clean waterfall UI.',
+    guideHeading: 'Viewing OpenTelemetry Collector fileexporter Output Without Jaeger',
+    sections: [
+      {
+        heading: 'Built for Multi-Trace NDJSON Dumps',
+        body: 'When debugging collector pipelines with the OpenTelemetry fileexporter, output files contain one ExportTraceServiceRequest JSON object per line—often spanning dozens of distinct traceIds. Standard JSON formatters fail on multi-line NDJSON, while spinning up Docker + Jaeger just to read one file wastes time.',
+      },
+      {
+        heading: 'Automatic Trace Grouping & Error Prioritization',
+        body: 'OTLP Trace Viewer automatically parses every NDJSON line, merges spans belonging to the same traceId across batches, sorts failing or high-latency traces to the front, and highlights exception.stacktrace events.',
+      },
+    ],
+    faqs: [
+      {
+        q: 'Why does standard JSONLint fail on OpenTelemetry fileexporter files?',
+        a: 'The Collector fileexporter writes newline-delimited JSON (NDJSON), where each line is a separate JSON object without outer array brackets. Our parser natively detects and merges NDJSON streams.',
+      },
+      {
+        q: 'Can it handle compressed fileexporter output (.json.gz)?',
+        a: 'Yes. If compression: gzip is enabled in your Collector fileexporter config, drop the .gz file directly—the browser decompresses it locally via Web Streams.',
+      },
+    ],
+  },
+  {
+    slug: 'jaeger-json-viewer-online',
+    navLabel: 'Jaeger JSON Viewer',
+    title: 'Jaeger JSON Trace Viewer Online — Open Jaeger Exports in Browser Without Docker',
+    metaDescription:
+      'Open exported Jaeger UI JSON trace files right in your browser. Inspect service spans, tags, and latency waterfalls offline without running a local Jaeger container.',
+    h1: 'Jaeger JSON Trace Viewer Online (No Docker Required)',
+    subtitle:
+      'Someone attached a Jaeger trace .json file to a ticket or Slack thread? Drop it here to view the full span hierarchy, durations, and tags instantly.',
+    guideHeading: 'Inspect Shared Jaeger Trace JSON Files Anywhere',
+    sections: [
+      {
+        heading: 'Zero-Setup Incident Triage for Shared Trace Attachments',
+        body: 'Engineers frequently download trace JSON files from an internal Jaeger dashboard and attach them to GitHub Issues, Jira tickets, or customer support threads. With OTLP Trace Viewer, anyone on the team can inspect the waterfall in one tab without local containers.',
+      },
+      {
+        heading: 'Copy Markdown Summaries Straight to GitHub & Slack',
+        body: 'Once loaded, click "Copy Markdown Summary" to export a clean bottleneck table and error digest ready to paste back into your pull request or post-mortem doc.',
+      },
+    ],
+    faqs: [
+      {
+        q: 'Does this support both Jaeger JSON and OTLP JSON?',
+        a: 'Yes. The parser auto-detects Jaeger UI exports ({"data": [{"traceID": ..., "spans": [...], "processes": {...}}]}) alongside OTLP JSON, NDJSON, and binary Protobuf.',
+      },
+    ],
+  },
+  {
+    slug: 'gzip-otlp-trace-viewer',
+    navLabel: 'Gzip (.gz) Trace Viewer',
+    title: 'Gzip OpenTelemetry Trace Viewer — Inspect .json.gz & .pb.gz OTLP Archives Locally',
+    metaDescription:
+      'Decompress and visualize Gzip-compressed OpenTelemetry trace archives (.json.gz, .ndjson.gz, .pb.gz) directly in your browser using zero-upload Web Streams.',
+    h1: 'Gzip (.gz) OpenTelemetry Trace Decompressor & Viewer',
+    subtitle:
+      'Drop .json.gz, .ndjson.gz, or .pb.gz archives straight from S3, GCS, or Collector backups — automatically decompressed and rendered locally.',
+    guideHeading: 'Direct Browser Inspection for S3 / Object Storage Trace Archives',
+    sections: [
+      {
+        heading: 'No Terminal Gunzip Required',
+        body: 'Cloud telemetry pipelines archive OTLP batches to S3 or GCS with Gzip compression (magic bytes 0x1f 0x8b). Instead of downloading, extracting in terminal, and hunting for a viewer, drop the .gz archive directly into the browser.',
+      },
+      {
+        heading: 'Base64 & Hex TraceID Normalization',
+        body: 'Exports from Go protojson and Java collectors often serialize traceId and spanId in Base64 rather than hex. Our engine normalizes both formats automatically so parent-child span trees always connect.',
+      },
+    ],
+    faqs: [
+      {
+        q: 'How large of a .gz trace file can the browser handle?',
+        a: 'Using native browser DecompressionStream, typical compressed trace files (up to tens of thousands of spans) decompress and render in under a second locally.',
+      },
+    ],
+  },
+  {
+    slug: 'lightweight-jaeger-alternative',
+    navLabel: 'Lightweight Jaeger UI Alternative',
+    title: 'Lightweight Browser-Based Jaeger UI Alternative for Offline OTLP Debugging',
+    metaDescription:
+      'Need a zero-install Jaeger UI alternative to inspect local OpenTelemetry trace files? Compare Docker Jaeger vs. 100% browser-based OTLP Trace Viewer.',
+    h1: 'Lightweight Browser-Based Jaeger UI Alternative',
+    subtitle:
+      'Skip the 500MB Docker image when you just need to inspect a trace file. Open OTLP .pb, .json, .ndjson, and Jaeger exports instantly in a single browser tab.',
+    guideHeading: 'When to Use a Browser OTLP Viewer Instead of Full Jaeger / Tempo',
+    sections: [
+      {
+        heading: 'Built for Ad-Hoc Debugging, CI Artifacts & Bug Reports',
+        body: 'Full observability backends like Jaeger, Grafana Tempo, and Honeycomb excel at continuous cluster ingestion. For local integration test artifacts, CI trace dumps, or customer-supplied diagnostic bundles, a zero-backend static viewer opens in 0.5 seconds with zero RAM overhead.',
+      },
+      {
+        heading: 'Air-Gapped & Enterprise Security Friendly',
+        body: 'Because there is no backend database or telemetry ingestion server, security-sensitive traces stay strictly inside your local browser sandbox.',
+      },
+    ],
+    faqs: [
+      {
+        q: 'Is OTLP Trace Viewer free for commercial engineering teams?',
+        a: 'Yes, completely free, client-side, and requires no account or installation.',
+      },
+    ],
+  },
+];
+
+export function getCurrentOtlpSeoPage(): SeoPageConfig {
+  if (typeof window === 'undefined') return OTLP_SEO_PAGES[0];
+  const clean = window.location.pathname.replace(/^\/+|\/+$/g, '');
+  return OTLP_SEO_PAGES.find((p) => p.slug === clean) || OTLP_SEO_PAGES[0];
+}
