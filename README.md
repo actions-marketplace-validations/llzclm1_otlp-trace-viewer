@@ -19,6 +19,12 @@ npm install
 npm run dev
 ```
 
+## Guides & Extensions
+
+- [How to Inspect OpenTelemetry Collector fileexporter NDJSON & .pb Traces Without Running Jaeger](https://dev.to/_2e12bb8d2f49bd2dae31f/how-to-inspect-opentelemetry-collector-fileexporter-ndjson-pb-traces-without-running-jaeger-391l)
+- [CLI Package (`npx otlpview`)](./cli/README.md)
+- [Chrome Extension Source](./browser-extension/manifest.json)
+
 ## License
 
 MIT
