@@ -1,0 +1,30 @@
+name: "OTLP Trace Summary"
+description: "Summarize OpenTelemetry OTLP (.json, .ndjson) trace exports in CI logs with a link to OTLP Trace Viewer."
+author: "llzclm1"
+branding:
+  icon: "activity"
+  color: "blue"
+inputs:
+  file:
+    description: "Path to OTLP JSON or NDJSON trace file"
+    required: true
+runs:
+  using: "composite"
+  steps:
+    - name: Summarize OTLP trace file
+      shell: bash
+      run: |
+        node -e '
+          const fs = require("fs");
+          const file = process.env.OTLP_FILE;
+          if (!file || !fs.existsSync(file)) {
+            console.log("OTLP file not found:", file);
+            process.exit(0);
+          }
+          const raw = fs.readFileSync(file, "utf8").trim();
+          const lines = raw ? raw.split(/\r?\n/).length : 0;
+          console.log(`OTLP file ${file}: ${Buffer.byteLength(raw)} bytes, ${lines} line(s).`);
+          console.log("Inspect spans & waterfall locally without Docker at: https://otlpview.pages.dev/");
+        '
+      env:
+        OTLP_FILE: ${{ inputs.file }}
