@@ -12,6 +12,19 @@ A zero-backend, offline-capable **OpenTelemetry (OTLP) trace visualizer** runnin
 - **1-Click Markdown Export for GitHub & Slack** — Copy bottleneck tables and `exception.stacktrace` digests ready to paste into GitHub Issues or incident channels.
 - **100% Private & Air-Gap Friendly** — Zero backend servers, zero telemetry uploads.
 
+## GitHub Action (Marketplace)
+
+Summarize exported OTLP JSON/NDJSON trace files in CI logs:
+
+```yaml
+- name: Summarize OTLP Traces
+  uses: llzclm1/otlp-trace-viewer@v1.1.0
+  with:
+    file: artifacts/traces.ndjson
+```
+
+Then inspect full span waterfalls and error stacktraces locally at **[otlpview.pages.dev](https://otlpview.pages.dev/)**.
+
 ## Local Development
 
 ```bash
